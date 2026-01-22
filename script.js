@@ -40,7 +40,6 @@ rBtn.addEventListener("click",()=>{
     rect.addEventListener("click",()=>{
 
         rect.style.outline = "blue 2px solid"
-        rect.style.border =
     })
 })
 tBtn.addEventListener("click",()=>{

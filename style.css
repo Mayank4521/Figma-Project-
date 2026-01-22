@@ -1,0 +1,46 @@
+* {
+margin : 0;
+padding : 0;
+box-sizing : border-box;
+}
+html,body,#main{
+height : 100%;
+width : 100%;
+}
+#canvas{
+    height: 100%;
+    width: 100%;
+    position:relative;
+}
+#toolbar{
+    position:absolute;
+    border-radius: .5vh;
+    height: 5vh;
+    width:fit-content;
+    background-color: rgba(11, 11, 11, 0.806);
+    display: flex;
+    align-items: center;
+    justify-content:space-between;
+    left:50%;
+    bottom: 3.5%;
+    transform: translateX(-50%);
+}
+.toolbtn{
+    width:8vh;
+    height:100%;
+    color: white;
+    display:grid;
+    place-items: center;
+}
+.rect{
+    border: .1rem solid black;
+    display:grid;
+    place-items:center;
+    position: absolute;
+}
+.text{
+    border: .1rem dotted black;
+    display:grid;
+    place-items:center;
+    position: absolute;
+}

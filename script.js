@@ -51,6 +51,13 @@ rBtn.addEventListener("click",(e)=>{
 
     rCounter++;
 
+<<<<<<< HEAD
+=======
+    rect.addEventListener("click",()=>{
+
+        rect.style.outline = "blue 2px solid"
+    })
+>>>>>>> 0094aa302ee1adf5e3a566272186766436b28cbf
 })
 tBtn.addEventListener("click",(e)=>{
 

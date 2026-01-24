@@ -6,6 +6,7 @@ let tCounter = 1
 
 
 const elements = [] //id,size,position,type
+let activeElementId = null
 
 class Element{
     constructor(id,type){
@@ -19,7 +20,7 @@ class Element{
 }
 
 
-rBtn.addEventListener("click",()=>{
+rBtn.addEventListener("click",(e)=>{
 
     const id = "rect" + rCounter
     const data = new Element(id,"rectangle")
@@ -35,15 +36,23 @@ rBtn.addEventListener("click",()=>{
     rect.style.top = data.y + "px";
     rect.style.height = data.height + "px";
     rect.style.width = data.width + "px";
+    
+    rect.addEventListener("click",(e)=>{
+        e.stopPropagation()
+        
+        if(activeElementId){
+            const prev = document.getElementById(activeElementId)
+            if(prev) prev.classList.remove("selected")
+            }
+        
+        rect.classList.add("selected")
+        activeElementId= data.id
+    })
+
     rCounter++;
 
-    rect.addEventListener("click",()=>{
-
-        rect.style.outline = "blue 2px solid"
-        rect.style.border =
-    })
 })
-tBtn.addEventListener("click",()=>{
+tBtn.addEventListener("click",(e)=>{
 
     const id = "text" + tCounter
     const data = new Element(id,"text")
@@ -59,6 +68,26 @@ tBtn.addEventListener("click",()=>{
     text.style.top = data.y + "px"
     text.style.height = data.height + "px"
     text.style.width = data.width + "px"
+    
+    text.addEventListener("click",(e)=>{
+        e.stopPropagation()
+        
+        if(activeElementId){
+            const prev = document.getElementById(activeElementId)
+            if(prev) prev.classList.remove("selected")
+            }
+        
+        text.classList.add("selected")
+        activeElementId = data.id
+    })
+
     tCounter++;
 })
 
+canvas.addEventListener("click",()=>{
+    if(activeElementId){
+        const prev = document.getElementById(activeElementId)
+        if(prev) prev.classList.remove("selected")
+        activeElementId
+    }
+})

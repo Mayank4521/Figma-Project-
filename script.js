@@ -18,6 +18,7 @@ let rotateStartAngle = 0;
 let elementStartRotation = 0;
 
 
+
 function renderLayers(){
     const list = document.getElementById("layersList");
     list.innerHTML = "";
@@ -87,6 +88,7 @@ class Element{
         this.y= 255;
         this.type=type;
         this.rotation = 0;
+        this.text = "Double click";
     }
 }
 
@@ -164,6 +166,7 @@ tBtn.addEventListener("click",(e)=>{
     const text = document.createElement("div")
     text.id = data.id
     text.className = "text"
+    text.textContent = data.text;
     canvas.appendChild(text)
 
     const handle = document.createElement("div");
@@ -184,6 +187,25 @@ tBtn.addEventListener("click",(e)=>{
         selectElement(data.id)
     })
 
+    text.addEventListener("dblclick", (e) => {
+    e.stopPropagation();
+
+    text.contentEditable = true;
+    text.focus();
+
+    isDragging = false;
+    });
+
+    text.addEventListener("blur", () => {
+    text.contentEditable = false;
+
+    const dataObj = elements.find(el => el.id === text.id);
+    if (dataObj) {
+        dataObj.text = text.textContent;
+    }
+    });
+
+
     handle.addEventListener("mousedown", (e) => {
     e.stopPropagation();   
     isResizing = true;
@@ -192,6 +214,7 @@ tBtn.addEventListener("click",(e)=>{
     });
 
     text.addEventListener("mousedown",(e)=>{
+        if (text.contentEditable === "true") return;
         if (isResizing) return; 
         if(activeElementId!==data.id)return;
 

@@ -1,48 +1,181 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visual Editor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-    href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css"
-    rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
     />
-</head>
-<body>
-    <div id="main">
-        <div id="canvas">
-            <div id="toolbar">
-                <div id="rectangleBtn" class="toolbtn"><i class="ri-rectangle-line"></i></div>
-                <div id="textBtn" class="toolbtn"><i class="ri-text"></i></div>
-            </div>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="left-panel panel">
+        <div class="panel-header">
+          <span class="title">Layers</span>
         </div>
-        <div id="layers-panel">
-          <h3>Layers</h3>
-          <ul id="layersList"></ul>
+        <ul id="layersList" class="layers-list"></ul>
+      </aside>
+
+      <main class="editor-panel">
+        <header class="topbar">
+          <div class="toolbar">
+            <button class="tool-btn active" data-tool="select" title="Select">
+              <span>✥</span>
+            </button>
+            <button class="tool-btn" data-tool="rect" title="Rectangle">
+              <span>▭</span>
+            </button>
+            <button class="tool-btn" data-tool="circle" title="Circle">
+              <span>◯</span>
+            </button>
+            <button class="tool-btn" data-tool="diamond" title="Diamond">
+              <span>◇</span>
+            </button>
+            <button class="tool-btn" data-tool="line" title="Line">
+              <span>／</span>
+            </button>
+            <button class="tool-btn" data-tool="arrow" title="Arrow">
+              <span>→</span>
+            </button>
+            <button class="tool-btn text-tool" data-tool="text" title="Text">
+              <span>T</span>
+            </button>
+          </div>
+
+          <div class="zoom-tools">
+            <button id="zoomOutBtn" type="button">−</button>
+            <button id="zoomResetBtn" type="button">100%</button>
+            <button id="zoomInBtn" type="button">＋</button>
+            <button id="themeToggleBtn" type="button" title="Switch theme" aria-label="Switch theme">
+              <i class="ri-moon-line"></i>
+            </button>
+          </div>
+        </header>
+
+        <div class="canvas-wrap">
+          <div id="canvasViewport" class="canvas-viewport">
+            <div id="stage" class="stage"></div>
+          </div>
         </div>
-        <div id="properties-panel">
-  <h3>Properties</h3>
+      </main>
 
-  <label>X</label>
-  <input type="number" id="prop-x">
+      <aside id="propertiesPanel" class="right-panel panel">
+        <div class="panel-header">
+          <span class="title">Properties</span>
+        </div>
 
-  <label>Y</label>
-  <input type="number" id="prop-y">
+        <div class="property-group">
+          <button id="deleteSelectedBtn" type="button" class="delete-btn">
+            <i class="ri-delete-bin-line"></i>
+          </button>
+        </div>
 
-  <label>Width</label>
-  <input type="number" id="prop-width">
+        <div class="color-selectors">
+          <div class="property-group color-group">
+            <label for="propFill">Fill</label>
+            <input
+              id="propFill"
+              class="colorInput"
+              type="color"
+              value="#4f8cff"
+            />
+          </div>
 
-  <label>Height</label>
-  <input type="number" id="prop-height">
+          <div class="property-group color-group">
+            <label for="propStroke">Border</label>
+            <input
+              id="propStroke"
+              class="colorInput"
+              type="color"
+              value="#111827"
+            />
+          </div>
 
-  <label>Rotate</label>
-  <input type="number" id="prop-rotate">
-</div>
+          <div class="property-group color-group">
+            <label for="propTextColor">Text color</label>
+            <input id="propTextColor" type="color" value="#111827" />
+          </div>
+        </div>
+
+        <div class="property-group">
+          <label for="propStrokeWidth">Border width</label>
+          <input
+            id="propStrokeWidth"
+            type="number"
+            min="0"
+            max="20"
+            value="2"
+          />
+        </div>
+
+        <div class="property-group">
+          <label for="propLineWeight">Line size</label>
+          <select id="propLineWeight">
+            <option value="1">Thin</option>
+            <option value="2" selected>Mid</option>
+            <option value="4">Thick</option>
+          </select>
+        </div>
+
+        <div class="property-group">
+          <label for="propOpacity">Opacity</label>
+          <input
+            id="propOpacity"
+            type="range"
+            min="0"
+            max="1"
+            step="0.05"
+            value="1"
+          />
+        </div>
+
+        <div class="property-group two-col">
+          <div>
+            <label for="propX">X</label>
+            <input id="propX" type="number" value="0" />
+          </div>
+          <div>
+            <label for="propY">Y</label>
+            <input id="propY" type="number" value="0" />
+          </div>
+        </div>
+
+        <div class="property-group two-col">
+          <div>
+            <label for="propWidth">W</label>
+            <input id="propWidth" type="number" value="160" />
+          </div>
+          <div>
+            <label for="propHeight">H</label>
+            <input id="propHeight" type="number" value="100" />
+          </div>
+        </div>
+
+        <div class="property-group">
+          <label for="propFontSize">Font size</label>
+          <input id="propFontSize" type="number" min="8" max="120" value="24" />
+        </div>
+
+        <div class="property-group">
+          <label for="propTextAlign">Text align</label>
+          <select id="propTextAlign">
+            <option value="left">Left</option>
+            <option value="center">Center</option>
+            <option value="right">Right</option>
+          </select>
+        </div>
+      </aside>
     </div>
 
-
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
